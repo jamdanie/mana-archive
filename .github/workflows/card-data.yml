@@ -1,0 +1,48 @@
+name: Build full card index
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - scripts/import_cards.py
+      - .github/workflows/card-data.yml
+permissions:
+  contents: read
+concurrency:
+  group: card-index
+  cancel-in-progress: false
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Check out exact revision with matching Git object format
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          case "${#GITHUB_SHA}" in
+            40) object_format=sha1 ;;
+            64) object_format=sha256 ;;
+            *) echo "Unsupported commit identifier length"; exit 1 ;;
+          esac
+          git init --object-format="$object_format" .
+          git remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git"
+          auth="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          echo "::add-mask::$auth"
+          git -c "http.extraheader=AUTHORIZATION: basic $auth" fetch --no-tags --depth=1 origin "$GITHUB_SHA"
+          git checkout --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git rev-parse --show-object-format
+      - name: Test importer with fixtures
+        run: python3 -m unittest discover -s tests -p 'test_*.py'
+      - name: Import Scryfall all_cards
+        run: python3 scripts/import_cards.py --output generated
+      - name: Report actual coverage
+        run: cat generated/manifest.json >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: card-index
+          path: generated/
+          retention-days: 3

@@ -36,6 +36,7 @@ jobs:
           node-version: '22'
       - run: node --test tests/*.test.mjs
       - run: node --check assets/app.js
+      - run: python3 -m unittest discover -s tests -p 'test_*.py'
       - name: Verify static entry points
         run: |
           test -s index.html

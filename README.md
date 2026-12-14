@@ -28,6 +28,10 @@ python3 -m http.server 8000
 
 Open http://localhost:8000/. Hosting uses GitHub Pages branch publishing from `main` / `(root)` with `.nojekyll`. The Application CI workflow independently tests each revision. Branch publishing does not wait for CI to pass; check the Actions results before relying on a release. The live URL requires Pages to be enabled.
 
+## Card data engineering
+
+The [bulk-data pipeline](docs/data-pipeline.md) builds a separate SQLite index from Scryfall's all_cards export, including alternate printings and face-level art references. Its artifact and measured coverage are available only after a successful import workflow. The website remains live-query based for now.
+
 ## Architecture
 
 Browser UI (HTML/CSS/ES modules) → paced Scryfall API requests → safe DOM rendering → printing-level deck and collection state in localStorage. Pure functions in `assets/core.mjs` handle prices, quantities, basic legality warnings, imports and randomized hands. User decks are stored locally, not sent to a Mana Archive server; card lookup names are sent to Scryfall.
