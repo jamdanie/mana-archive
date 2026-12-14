@@ -2,7 +2,7 @@ import io
 import json
 import sqlite3
 import unittest
-from scripts.import_cards import iter_array, ingest
+from scripts.import_cards import iter_array, iter_jsonl, bulk_download, ingest
 
 CARDS = [
     {"id":"p1","oracle_id":"o1","name":"Test card","lang":"en","set":"abc","games":["paper"],
@@ -15,6 +15,16 @@ CARDS = [
 class ImportTests(unittest.TestCase):
     def test_chunked_json(self):
         self.assertEqual(list(iter_array(io.StringIO(json.dumps(CARDS)), chunk=7)), CARDS)
+    def test_json_lines_and_download_selection(self):
+        data = "\n".join(json.dumps(card) for card in CARDS) + "\n"
+        self.assertEqual(list(iter_jsonl(io.StringIO(data))), CARDS)
+        self.assertEqual(bulk_download({"jsonl_download_uri":"https://data.scryfall.io/new", "download_uri":"https://data.scryfall.io/old"}), ("https://data.scryfall.io/new", "jsonl"))
+        self.assertEqual(bulk_download({"download_uri":"https://data.scryfall.io/old"}), ("https://data.scryfall.io/old", "array"))
+        with self.assertRaises(ValueError):
+            bulk_download({})
+        with self.assertRaises(ValueError):
+            list(iter_jsonl(io.StringIO("[]\n")))
+
     def test_invalid_input(self):
         for source in ['[{}', '[{},]', '[{}]junk', '{}']:
             with self.subTest(source=source), self.assertRaises(ValueError):
