@@ -24,7 +24,7 @@ node --test tests/*.test.mjs
 python3 -m http.server 8000
 ```
 
-Open http://localhost:8000/. GitHub Pages deployment is configured via a workflow if repository permissions permit it. The live URL above requires Pages to be enabled.
+Open http://localhost:8000/. Hosting uses GitHub Pages branch publishing from `main` / `(root)` with `.nojekyll`. The Application CI workflow independently tests each revision. Branch publishing does not wait for CI to pass; check the Actions results before relying on a release. The live URL requires Pages to be enabled.
 
 ## Architecture
 
