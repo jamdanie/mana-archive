@@ -95,3 +95,6 @@ $('generate-deck')?.addEventListener('click',async()=>{
   show();
  }catch(e){status.textContent=e.message;}finally{button.disabled=false;}
 });
+
+import {mountPractice} from './practice-ui.mjs';
+mountPractice(()=>rows,()=> $('format').value);
