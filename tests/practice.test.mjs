@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {createPractice,mulligan,keep,drawOne,moveCard,toggleTap,nextTurn,changeLife} from '../assets/practice.mjs';
+const deck=[{card:{id:'p',name:'Plains'},qty:24,finish:'nonfoil'},{card:{id:'a',name:'Angel'},qty:36,finish:'nonfoil'}];
+const rng=()=>.42;
+const count=s=>['library','hand','battlefield','graveyard','exile'].reduce((n,k)=>n+s[k].length,0);
+test('practice deals seven unique instances without mutating deck',()=>{const s=createPractice(deck,rng);assert.equal(s.hand.length,7);assert.equal(s.library.length,53);assert.equal(new Set([...s.hand,...s.library].map(c=>c.id)).size,60);assert.equal(deck[0].qty,24);});
+test('London mulligan returns seven and requires exact bottom count',()=>{let s=mulligan(mulligan(createPractice(deck,rng),rng),rng);assert.equal(s.hand.length,7);assert.throws(()=>keep(s,[]));assert.throws(()=>keep(s,[s.hand[0].id,s.hand[0].id]));s=keep(s,s.hand.slice(0,2).map(c=>c.id));assert.equal(s.hand.length,5);assert.equal(s.library.length,55);assert.equal(count(s),60);assert.throws(()=>mulligan(s,rng));});
+test('manual card movement and draws conserve card instances',()=>{let s=keep(createPractice(deck,rng));const id=s.hand[0].id;s=moveCard(s,id,'hand','battlefield');assert.equal(s.battlefield.length,1);s=toggleTap(s,id);assert.equal(s.battlefield[0].tapped,true);s=nextTurn(s);assert.equal(s.battlefield[0].tapped,false);assert.equal(s.turn,2);s=moveCard(s,id,'battlefield','graveyard');s=drawOne(s);assert.equal(s.graveyard.length,1);assert.equal(count(s),60);});
+test('invalid transitions preserve state and empty library does not invent cards',()=>{const s=createPractice(deck,rng);assert.equal(drawOne(s),s);assert.equal(moveCard(s,s.hand[0].id,'hand','exile'),s);const p={...keep(s),library:[]};assert.equal(drawOne(p),p);assert.equal(changeLife(p,-3).life,17);});
