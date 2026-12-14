@@ -51,5 +51,16 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      - name: Verify Pages site and publishing configuration
+        id: pages-check
+        uses: actions/configure-pages@v5
+        with:
+          enablement: false
       - uses: actions/deploy-pages@v4
         id: deployment
+      - name: Explain Pages setup if deployment fails
+        if: failure()
+        run: |
+          echo "::notice::Open repository Settings > Pages. Enable the site and choose GitHub Actions as the publishing source. This workflow cannot create the site with its automatic token."
+          echo "See https://github.com/jamdanie/mana-archive/settings/pages" >> "$GITHUB_STEP_SUMMARY"
+
