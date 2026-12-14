@@ -1,0 +1,16 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {RECIPES,recipeNames,generateDeck} from '../assets/generator.mjs';
+const mk=(name,usd,id=name,extra={})=>({name,id,oracle_id:name,color_identity:['W'],games:['paper'],finishes:['nonfoil'],prices:{usd},type_line:name==='Plains'?'Basic Land — Plains':'Creature',...extra});
+const recipe={color:'w',slots:[{role:'Threat',qty:4,names:['Preferred','Budget']},{role:'Land',qty:24,names:['Plains']},{role:'Other land',qty:32,names:['Snow-Covered Plains']}]};
+const pool=[mk('Preferred','2'),mk('Budget','.25'),mk('Plains','.10'),mk('Snow-Covered Plains','.10','snow',{type_line:'Basic Snow Land — Plains'})];
+const cfg={budget:700,cap:300,basis:'missing'};
+test('all five recipes contain 60 cards with unique slot candidates',()=>{for(const r of Object.values(RECIPES)){assert.equal(r.slots.reduce((a,s)=>a+s.qty,0),60);assert.equal(recipeNames(r).length,r.slots.flatMap(s=>s.names).length);}});
+test('solver selects affordable alternatives under the hard cap',()=>{const r=generateDeck(recipe,pool,{},cfg);assert.equal(r.ok,true);assert.equal(r.cost,660);assert.equal(r.stats.count,60);assert.equal(r.explanations[0].name,'Budget');});
+test('owned cards preserve preferred recipe choices without purchasing them',()=>{const r=generateDeck(recipe,pool,{'Preferred:nonfoil':4},cfg);assert.equal(r.ok,true);assert.equal(r.explanations[0].name,'Preferred');assert.equal(r.cost,560);});
+test('total basis counts owned cards at their reference price',()=>{const r=generateDeck(recipe,pool,{'Preferred:nonfoil':4},{...cfg,basis:'total'});assert.equal(r.ok,true);assert.equal(r.explanations[0].name,'Budget');});
+test('insufficient budget yields no applied deck',()=>{const r=generateDeck(recipe,pool,{}, {...cfg,budget:100});assert.equal(r.ok,false);assert.equal(r.minimum,660);});
+test('unknown purchase prices and off-color cards are rejected',()=>{const bad=pool.map(c=>c.name==='Budget'?{...c,prices:{usd:null}}:c.name==='Preferred'?{...c,color_identity:['U']}:c);assert.equal(generateDeck(recipe,bad,{},cfg).ok,false);});
+test('fully owned unknown-price copies are acceptable only in missing-cost mode',()=>{const p=pool.map(c=>c.name==='Preferred'?{...c,prices:{usd:null}}:c);const r=generateDeck(recipe,p,{'Preferred:nonfoil':4},cfg);assert.equal(r.ok,true);assert.equal(r.stats.unknown,4);assert.equal(r.stats.unknownMissing,0);});
+test('single card cap excludes unaffordable purchased copies',()=>{assert.equal(generateDeck(recipe,pool,{}, {...cfg,cap:10}).ok,false);});
+test('art preference breaks equal-cost printing ties',()=>{const p=[...pool,mk('Budget','.25','alternate',{set:'sld'})];const r=generateDeck(recipe,p,{}, {...cfg,art:'set:sld'});assert.equal(r.rows.find(x=>x.card.name==='Budget').card.id,'alternate');});
