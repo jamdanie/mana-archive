@@ -6,14 +6,16 @@
 
 An independent, noncommercial Magic: The Gathering reference and deck studio. The original visual identity uses abstract psychedelic poster geometry, typography and high-contrast color.
 
-## First release
+## Current features
 
 - Live Scryfall card, printing and unique-art search with authentic hosted card images, pagination and reference USD prices by finish.
 - Deck workspace with editable quantities, exact-printing ownership, budget estimates, artwork substitution, text imports/exports, local backup and opening-hand draws.
 - Five original educational casual 60-card templates, Angels, Faeries, Black Attrition, Red Burn and Green Stompy. These are not published tournament lists.
 - Budget candidate searches filtered by format, preferred color identity, role text, printing preference and price cap.
 - Collection entries independent of the active deck, missing-card purchase list/export, owned alternate-printing swaps and mana curve.
-- Introductory format directory and Commander bracket target selection.
+- Source-linked format guide and December 14, 2026 Commander bracket/Game Changer assessment.
+- Authentic featured Secret Lair printings, art-only browsing, local favorites, multiple saved decks, and exact opening-hand probability calculator.
+- Rules field guide with links to official resources.
 
 ## Run and test
 
@@ -34,7 +36,7 @@ The initial release deliberately avoids a build system and dependencies. A large
 
 ## Limitations
 
-This is a live-query archive, not a completed bulk import. Coverage depends on Scryfall; prices have no guaranteed freshness and missing prices remain unknown. Same-card owned-printing substitutions preserve Oracle identity, but do not certify legality. The candidate search is a heuristic filter, not automated optimization, combo detection or a certified legal deck generator. Commander designation, brackets, sideboards and special rules are not fully modeled. Import supports up to 500 distinct exact names and 500 cards, resolved in batches of at most 75; the plain text export does not preserve printings, while JSON backup does. Decks are local to one browser. Card art is referenced, not copied into Git. No browser end-to-end tests are claimed until executed.
+This is a live-query archive, not a completed bulk import. Coverage depends on Scryfall; prices have no guaranteed freshness and missing prices remain unknown. Same-card owned-printing substitutions preserve Oracle identity, but do not certify legality. The candidate search is a heuristic filter, not automated optimization, combo detection or a certified legal deck generator. Commander designation, sideboards and special rules are not fully modeled. The bracket check counts listed Game Changers and permanent fast mana, not intent or all combos. Saved-deck and favorite libraries use separate browser storage and are not included in the active-workspace JSON backup. Import supports up to 500 distinct exact names and 500 cards, resolved in batches of at most 75; the plain text export does not preserve printings, while JSON backup does. Decks and saved artwork are local to one browser. Card art is referenced, not copied into Git. No browser end-to-end tests are claimed until executed.
 
 ## Attribution
 

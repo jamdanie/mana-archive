@@ -1,0 +1,3 @@
+export function choose(n,k){if(!Number.isInteger(n)||!Number.isInteger(k)||k<0||n<0||k>n)return 0;let p=1;for(let i=1;i<=Math.min(k,n-k);i++)p=p*(n-i+1)/i;return p;}
+export function distribution(deck,hits,draws){if(![deck,hits,draws].every(Number.isInteger)||deck<1||deck>500||hits<0||hits>deck||draws<0||draws>deck||draws>30)throw Error('Enter a valid deck, target count and sample size (up to 30).');const denominator=choose(deck,draws);return Array.from({length:draws+1},(_,k)=>choose(hits,k)*choose(deck-hits,draws-k)/denominator);}
+export function rangeProbability(values,min,max){return values.reduce((sum,p,i)=>sum+(i>=min&&i<=max?p:0),0);}
