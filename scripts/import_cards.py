@@ -79,6 +79,27 @@ def iter_array(stream, chunk=65536):
     if pos < len(buf):
         raise ValueError("Trailing content")
 
+def bulk_download(meta):
+    """Prefer current JSON Lines exports; support legacy array exports."""
+    if isinstance(meta.get("jsonl_download_uri"), str) and meta["jsonl_download_uri"]:
+        return meta["jsonl_download_uri"], "jsonl"
+    if isinstance(meta.get("download_uri"), str) and meta["download_uri"]:
+        return meta["download_uri"], "array"
+    raise ValueError("Bulk metadata does not contain a supported download URL")
+
+
+def iter_jsonl(stream):
+    for line_no, line in enumerate(stream, 1):
+        if not line.strip():
+            continue
+        if len(line) > 8_000_000:
+            raise ValueError("Card record exceeds parser bound")
+        record = json.loads(line)
+        if not isinstance(record, dict):
+            raise ValueError(f"Expected card object on line {line_no}")
+        yield record
+
+
 def ingest(records, db, source):
     db.executescript("""
       CREATE TABLE printings (
@@ -146,10 +167,13 @@ def main():
             else:
                 with get("https://api.scryfall.com/bulk-data") as response:
                     meta = next(d for d in json.load(response)["data"] if d["type"] == "all_cards")
-                with get(meta["download_uri"]) as response:
-                    stream = gzip.GzipFile(fileobj=response) if response.headers.get("Content-Encoding") == "gzip" else response
+                url, encoding = bulk_download(meta)
+                with get(url) as response:
+                    buffered = io.BufferedReader(response)
+                    stream = gzip.GzipFile(fileobj=buffered) if buffered.peek(2)[:2] == b"\x1f\x8b" else buffered
                     with io.TextIOWrapper(stream, encoding="utf-8") as src:
-                        stats = ingest(iter_array(src), db, meta["updated_at"])
+                        records = iter_jsonl(src) if encoding == "jsonl" else iter_array(src)
+                        stats = ingest(records, db, meta["updated_at"])
             if db.execute("PRAGMA quick_check").fetchone()[0] != "ok":
                 raise ValueError("Database integrity check failed")
         stats["database_bytes"] = database.stat().st_size
