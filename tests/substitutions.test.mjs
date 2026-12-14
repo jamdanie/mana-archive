@@ -1,0 +1,13 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {alternativeNames,evaluateSwap} from '../assets/substitutions.mjs';
+const card=(id,name,usd,extra={})=>({id,name,oracle_id:id,games:['paper'],finishes:['nonfoil'],prices:{usd},color_identity:['W'],type_line:'Creature',legalities:{modern:'legal'},...extra});
+const old=card('a','Giada, Font of Hope','3'),alt=card('b','Starnheim Aspirant','1');
+const rows=[{card:old,qty:4,finish:'nonfoil'},{card:card('p','Plains','.10',{type_line:'Basic Land — Plains'}),qty:56,finish:'nonfoil'}];
+const cfg={format:'casual',colors:['w'],basis:'missing',budget:1000,cap:200};
+test('curated replacements identify recipe role without pretending equivalence',()=>{assert.deepEqual(alternativeNames(old),[{name:'Starnheim Aspirant',role:'Angel engine',recipe:'White Angels'}]);assert.deepEqual(alternativeNames({name:'Unknown'}),[]);});
+test('replacement preserves deck count and computes known savings',()=>{const r=evaluateSwap(rows,0,alt,'nonfoil',{},cfg);assert.equal(r.ok,true);assert.equal(r.stats.count,60);assert.equal(r.delta,-800);assert.equal(r.cost,960);assert.equal(r.withinBudget,true);assert.equal(rows[0].card.id,'a');});
+test('owned replacement costs zero for its copies in missing basis',()=>{const r=evaluateSwap(rows,0,alt,'nonfoil',{'b:nonfoil':4},{...cfg,cap:0});assert.equal(r.cost,560);assert.equal(r.withinCap,true);});
+test('off-color and banned replacements rejected',()=>{assert.equal(evaluateSwap(rows,0,{...alt,color_identity:['U']},'nonfoil',{},cfg).ok,false);assert.equal(evaluateSwap(rows,0,{...alt,legalities:{modern:'banned'}},'nonfoil',{},{...cfg,format:'modern'}).ok,false);});
+test('duplicate count warnings reject invalid substitutions',()=>{const r=evaluateSwap([...rows,{card:alt,qty:1,finish:'nonfoil'}],0,alt,'nonfoil',{},cfg);assert.equal(r.ok,false);});
+test('unknown price does not imply budget compliance',()=>{const r=evaluateSwap(rows,0,{...alt,prices:{usd:null}},'nonfoil',{},cfg);assert.equal(r.ok,true);assert.equal(r.withinBudget,false);assert.equal(r.delta,null);});
