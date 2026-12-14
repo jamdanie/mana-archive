@@ -1,0 +1,12 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {price,summarize,parseDeck,checks,draw,candidateQuery,TEMPLATES} from '../assets/core.mjs';
+const card={id:'a',oracle_id:'one',name:'Example',type_line:'Creature',prices:{usd:'1.25',usd_foil:'4.99'},legalities:{commander:'legal',standard:'banned'}};
+test('prices distinguish finishes and unknown',()=>{assert.equal(price(card),125);assert.equal(price(card,'foil'),499);assert.equal(price(card,'etched'),null);});
+test('owned quantities are not counted twice',()=>{const rows=[{card,qty:2,finish:'nonfoil'},{card,qty:2,finish:'nonfoil'}];assert.deepEqual(summarize(rows,{'a:nonfoil':3}),{count:4,total:500,missing:125,unknown:0,unknownMissing:0,missingCount:1});});
+test('unknown prices do not become zero',()=>{assert.equal(summarize([{card,qty:2,finish:'etched'}],{}).unknownMissing,2);});
+test('import merges duplicate names and rejects malformed quantities',()=>{assert.deepEqual(parseDeck('2 Example\n3 Example'),[{name:'Example',qty:5}]);assert.throws(()=>parseDeck('0 Example'));});
+test('starter lists contain 60 cards',()=>{for(const t of Object.values(TEMPLATES))assert.equal(parseDeck(t.text).reduce((s,x)=>s+x.qty,0),60);});
+test('legality detects banned cards and duplicate oracle identities',()=>{const rows=[{card,qty:3},{card:{...card,id:'b'},qty:2}];assert.ok(checks(rows,'standard').some(x=>x.includes('banned')));assert.ok(checks(rows,'standard').some(x=>x.includes('exceeds 4')));});
+test('draw does not alter original deck',()=>{const rows=[{card,qty:10}];assert.equal(draw(rows,7,()=>0).length,7);assert.equal(rows[0].qty,10);});
+test('query respects cap and color identity',()=>{assert.equal(candidateQuery({format:'commander',colors:['w'],cap:5,role:'t:creature',art:'set:sld'}),'game:paper t:creature f:commander id<=w usd<=5 set:sld');});
