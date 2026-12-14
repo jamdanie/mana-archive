@@ -1,6 +1,7 @@
 import {price,keyOf,summarize,parseDeck,checks,draw,candidateQuery,TEMPLATES,purchasePlan,manaCurve,ownedAlternatives} from './core.mjs';
 import {BRACKETS,BRACKET_DATE,FORMAT_GUIDES,bracketReport} from './rules.mjs';
 import {distribution,rangeProbability} from './probability.mjs';
+import {RECIPES,recipeNames,generateDeck} from './generator.mjs';
 const $=id=>document.getElementById(id), money=c=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(c/100), store='mana-archive.v1';
 const api='https://api.scryfall.com';let rows=[],owned=Object.create(null),catalog=Object.create(null),next=null,searchSeq=0,replaceTarget=null,lastCards=[],favorites=Object.create(null),savedDecks=[];try{const v=JSON.parse(localStorage.getItem('mana-archive.library.v1')||'{}');favorites=Object.assign(Object.create(null),v.favorites||{});savedDecks=Array.isArray(v.decks)?v.decks.slice(0,40):[];}catch{}
 const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!=null)n.textContent=text;if(cls)n.className=cls;return n;};
@@ -67,3 +68,30 @@ async function loadHero(){try{const params=new URLSearchParams({q:'set:sld game:
 function renderProbability(){const output=$('prob-result'),chart=$('prob-chart');try{const d=Number($('prob-deck').value),h=Number($('prob-hits').value),n=Number($('prob-draws').value),min=Number($('prob-min').value),max=Number($('prob-max').value);if(!Number.isInteger(min)||!Number.isInteger(max)||min<0||min>max||max>n)throw Error('Choose a valid target range within cards seen.');const values=distribution(d,h,n);output.textContent=(rangeProbability(values,min,max)*100).toFixed(2)+'%';const scale=Math.max(...values);chart.replaceChildren(...values.map((p,i)=>{const item=el('div',null,'curve-column'),slot=el('div',null,'curve-slot'),bar=el('div',null,'curve-bar');bar.style.height=(p/scale*100)+'%';bar.title=(p*100).toFixed(2)+'%';slot.append(bar);item.append(el('small',(p*100).toFixed(1)+'%'),slot,el('span',String(i)));return item;}));}catch(e){output.textContent=e.message;chart.replaceChildren();}}
 for(const id of ['prob-deck','prob-hits','prob-draws','prob-min','prob-max'])$(id).addEventListener('input',renderProbability);
 $('prob-use-deck').addEventListener('click',()=>{const n=summarize(rows,owned).count;if(!n)return;$('prob-deck').value=n;$('prob-hits').value=manaCurve(rows).lands;$('prob-draws').value=Math.min(7,n);$('prob-min').value=Math.min(2,n);$('prob-max').value=Math.min(4,n);renderProbability();});
+
+function generatorSettings(){const cfg=config();return {budget:Math.round(Number(cfg.budget)*100),cap:Math.round(Number(cfg.maxCard)*100),basis:cfg.basis,art:cfg.art};}
+function recipeSearch(names,art=''){const q='game:paper lang:en ('+names.map(n=>'!"'+n.replace(/"/g,'')+'"').join(' or ')+')'+(art?' '+art:'');return api+'/cards/search?'+new URLSearchParams({q,unique:art?'prints':'cards',order:'usd',dir:'asc'});}
+$('generate-deck')?.addEventListener('click',async()=>{
+ const button=$('generate-deck'),status=$('generator-status'),preview=$('generator-preview'),recipe=RECIPES[$('generator-recipe').value];
+ button.disabled=true;preview.replaceChildren();status.textContent='Resolving recipe candidates from Scryfall…';
+ try{
+  const names=recipeNames(recipe),settings=generatorSettings(),initial=await request(recipeSearch(names));const pool=[...(initial.data||[])];
+  let artNote='';
+  if(settings.art){try{const extra=await request(recipeSearch(names,settings.art));pool.push(...(extra.data||[]));if(extra.has_more)artNote=' Only the first art results page was considered.';}catch{artNote=' No additional preferred-art candidates could be retrieved.';}}
+  function show(){
+   const current=generatorSettings();const result=generateDeck(recipe,[...pool,...Object.values(catalog)],owned,current);
+   preview.replaceChildren();if(!result.ok){status.textContent=result.reason+(result.minimum!==undefined?' Lowest known candidate cost: '+money(result.minimum)+'.':'')+artNote;return;}
+   status.textContent=recipe.name+' · '+result.stats.count+' cards · '+money(result.cost)+' '+(current.basis==='missing'?'estimated additional purchases':'estimated total')+'.'+artNote;
+   const list=el('ul',null,'insight-list');for(const x of result.explanations){list.append(el('li',x.role+': '+x.name+(x.alternative?' (alternative to '+x.preferred+')':'')+' · '+money(x.cost)));}preview.append(el('p',recipe.strategy),list,el('p',result.stats.missingCount+' copies to purchase; '+result.stats.unknown+' copies have unknown reference prices. Costs exclude tax and shipping.','muted'));
+   if(current.art)preview.append(el('p',result.artCount+' copies match the selected artwork preference.','muted'));
+   preview.append(btn('Apply preview',()=>{
+    if(JSON.stringify(generatorSettings())!==JSON.stringify(current)){show();status.textContent+=' Settings changed; review the new preview.';return;}
+    const fresh=generateDeck(recipe,[...pool,...Object.values(catalog)],owned,current);if(!fresh.ok){show();return;}
+    if(JSON.stringify(fresh.rows.map(r=>[r.card.id,r.finish,r.qty]))!==JSON.stringify(result.rows.map(r=>[r.card.id,r.finish,r.qty]))){show();status.textContent+=' Collection changed; review again.';return;}
+    if(rows.length&&!confirm('Replace active deck with this preview? Save the current deck first if needed.'))return;
+    rows=fresh.rows;$('deck-name').value=recipe.name+' — budget build';$('format').value='casual';setColors([recipe.color]);renderDeck();persist();status.textContent='Applied '+recipe.name+' to the workspace. Estimates are not purchase quotes.';preview.replaceChildren();
+   }));
+  }
+  show();
+ }catch(e){status.textContent=e.message;}finally{button.disabled=false;}
+});
