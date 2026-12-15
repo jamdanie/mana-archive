@@ -1,0 +1,13 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {compareDecks,collectionSummary,collectionConflicts} from '../assets/library-analysis.mjs';
+const a={id:'a',oracle_id:'same',name:'Card A',prices:{usd:'2',usd_foil:'5'},cmc:2,set:'one'};
+const b={...a,id:'b',set:'two',prices:{usd:'1'}};
+const c={id:'c',oracle_id:'different',name:'Card C',prices:{usd:null},cmc:4};
+const row=(card,qty,finish='nonfoil')=>({card,qty,finish});
+test('identity comparison treats alternate printing as the same gameplay card',()=>{const r=compareDecks([row(a,4)],[row(b,4)]);assert.equal(r.shared,4);assert.equal(r.changes.length,0);assert.equal(r.totalDelta,-400);});
+test('printing comparison includes finish and printing changes',()=>{const r=compareDecks([row(a,2)],[row(a,1,'foil'),row(b,1)],{},'printing');assert.equal(r.shared,0);assert.equal(r.changes.length,3);});
+test('repeated rows aggregate and unknown cost prevents a misleading delta',()=>{const r=compareDecks([row(a,2),row(a,1)],[row(a,1),row(c,2)]);assert.equal(r.shared,1);assert.equal(r.changes.find(x=>x.id==='same').delta,-2);assert.equal(r.totalDelta,null);assert.equal(r.secondCurve.buckets[4],2);});
+test('collection valuation distinguishes known and unknown prices by finish',()=>{const r=collectionSummary({'a:nonfoil':2,'a:foil':1,'c:nonfoil':3,'missing:nonfoil':1},{'a:nonfoil':a,'a:foil':a,'c:nonfoil':c});assert.equal(r.copies,7);assert.equal(r.knownValue,900);assert.equal(r.unknown,4);assert.equal(r.identifiedCards,2);assert.equal(r.finishes.foil,1);});
+test('conflicts count shared printings across decks without merging finishes',()=>{const r=collectionConflicts([{name:'A',rows:[row(a,2),row(a,1)]},{name:'B',rows:[row(a,2),row(a,1,'foil')]}],{'a:nonfoil':4});assert.equal(r.length,1);assert.equal(r[0].required,5);assert.equal(r[0].shortfall,1);assert.equal(r[0].decks[0].qty,3);});
+test('single-deck missing cards are not shared allocation conflicts',()=>{assert.deepEqual(collectionConflicts([{name:'A',rows:[row(a,4)]}],{}),[]);});
