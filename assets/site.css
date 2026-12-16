@@ -12,3 +12,27 @@
 .practice-panel{margin-top:2rem}.practice-score{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem}.practice-zones{display:grid;gap:.8rem}.practice-zone{min-width:0;border:1px solid var(--line);background:#191721;border-radius:8px;padding:.8rem}.practice-zone h4{margin:0 0 .6rem}.practice-cards{display:flex;gap:.65rem;overflow-x:auto;padding:.4rem 0 .75rem}.practice-card{flex:0 0 125px;display:flex;flex-direction:column;gap:.4rem;background:var(--panel);border-radius:6px;padding:.5rem;min-width:0}.practice-card img{width:100%;aspect-ratio:488/680;object-fit:contain;border-radius:4px}.practice-card img.tapped{transform:rotate(90deg) scale(.70)}.practice-card button,.practice-card select{font-size:.72rem;padding:.3rem}.practice-card button[aria-pressed=true]{background:var(--pink);color:#15121c}.practice-card small{min-height:2.4em;color:var(--paper)}@media(max-width:600px){.practice-score{grid-template-columns:repeat(2,minmax(0,1fr))}.practice-card{flex-basis:100px}}
 
 .library-analysis{margin:1.4rem 0;background:#1b1823}.library-analysis h3:not(:first-child){margin-top:1.5rem}.library-analysis .stats{margin:.75rem 0}.allocation-choice{display:flex;gap:.55rem;align-items:center;padding:.4rem 0;font-size:.85rem}.allocation-choice input{width:auto;accent-color:var(--acid)}.example-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:.7rem;margin:.7rem 0 1.2rem}.example-grid article{display:flex;flex-direction:column;align-items:flex-start;border-top:2px solid var(--violet);padding:.75rem;background:#191721;border-radius:4px}.example-grid h5{margin:0;font-size:.95rem}.example-grid p{font-size:.8rem;flex:1}.example-grid button{font-size:.75rem;padding:.4rem .6rem}.swap-option{padding:.65rem 0;border-bottom:1px solid var(--line)}.swap-option p{font-size:.8rem;margin:.3rem 0}.swap-preview{margin:1rem 0}
+
+/* Field guide: reading and decision practice share the site's paper-on-ink palette. */
+.reading-path{margin:1.75rem 0 2.5rem}
+.guide-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:.85rem;margin:1rem 0}
+.guide-link{display:flex;flex-direction:column;gap:.35rem;padding:1rem 1.1rem;border:1px solid var(--line);border-radius:7px;background:var(--panel);text-decoration:none}
+.guide-link:hover,.guide-link:focus-visible{border-color:var(--acid);color:var(--paper)}
+.guide-link strong{color:var(--acid);font-size:1.08rem}
+.guide-link span{font-size:.9rem;color:var(--muted)}
+.challenge-panel{margin-top:2rem}
+.challenge-toolbar{display:flex;align-items:end;gap:.8rem;flex-wrap:wrap}
+.challenge-toolbar .field{flex:1;min-width:min(100%,12rem);max-width:26rem}
+.challenge-toolbar button{margin-bottom:.2rem}
+.challenge-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:1rem;margin-top:1.2rem}
+.challenge-card{min-width:0;border:1px solid var(--line);border-radius:7px;padding:1.15rem;background:var(--bg);display:flex;flex-direction:column;gap:.7rem}
+.challenge-kind{font-size:.75rem;color:var(--violet);font-weight:700}
+.challenge-card h4{font-size:1.3rem;line-height:1.25;margin:0}
+.challenge-card p{margin:0}
+.challenge-choices{display:grid;gap:.5rem}
+.challenge-choices button{justify-content:flex-start;text-align:left;font-weight:500;line-height:1.4;white-space:normal}
+.challenge-choices button[aria-pressed="true"]{background:var(--violet);border-color:var(--violet);color:var(--bg)}
+.challenge-feedback{margin-top:auto!important;border-left:3px solid var(--line);padding:.65rem .8rem;color:var(--muted);font-size:.9rem}
+.challenge-feedback[data-outcome="correct"]{border-color:var(--acid);color:var(--paper)}
+.challenge-feedback[data-outcome="review"]{border-color:var(--pink);color:var(--paper)}
+@media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}.guide-link,.challenge-choices button{transition:none}}

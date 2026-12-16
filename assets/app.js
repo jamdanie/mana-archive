@@ -106,3 +106,6 @@ const showSwap=mountSwaps({getRows:()=>rows,getOwned:()=>owned,getCatalog:()=>ca
 
 import {mountLibraryAnalysis} from './library-analysis-ui.mjs';
 refreshLibrary=mountLibraryAnalysis({getRows:()=>rows,getDecks:()=>savedDecks,getOwned:()=>owned,getCatalog:()=>catalog,money});
+
+import {mountChallenges} from './field-challenges-ui.mjs';
+mountChallenges($('field-challenges'));
