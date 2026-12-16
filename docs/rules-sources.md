@@ -8,3 +8,11 @@ Verified December 14, 2026.
 - [Comprehensive rules](https://magic.wizards.com/en/rules): authoritative source for gameplay interactions.
 
 The format cards and learning guide are concise original summaries, not copies of the rules. Review official sources for tournament play and format-specific exceptions.
+
+## Learning resources
+
+- [How to play](https://magic.wizards.com/en/how-to-play): turn structure, paying mana, casting spells and combat.
+- [Official keyword glossary](https://magic.wizards.com/en/keyword-glossary): introductory definitions, including mulligans.
+- [Rules hub](https://magic.wizards.com/en/rules): the comprehensive rules for questions that depend on exact timing or exceptions.
+
+The field challenges describe original hypothetical situations, not quoted rules text or official judge questions. For strategy prompts, the suggested choices depend on the assumptions in the question. The guides do not update the site's format or bracket data; check the relevant official rules independently.

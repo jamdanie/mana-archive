@@ -2,6 +2,12 @@
 
 The project is a phased implementation, not a claim of completed features.
 
+## What is ready to explore?
+
+The live archive, collection-aware recipes, printing comparisons, four constructed examples and manual playtest table are available. The [player guide](start-here.md) explains those features with small projects; the site also includes 14 decision challenges with topic filters and answer feedback. See the [README](../README.md) for implementation limits.
+
+## Remaining work and direction
+
 1. Release the original landing page, live card explorer, local deck workspace and transparent budget estimates.
 2. Implement bulk ingestion from Scryfall all_cards, oracle_cards and rulings. Stream data, validate identifiers, separate card identity from printing and illustrations, publish partitioned indexes and actual coverage metrics. Do not store the full image library or changing raw JSON in Git. Enforce deployment size limits.
 3. Add complete, source-verified rules guides with update dates, legal deck templates for every supported constructed format, set-specific Limited examples and Commander brackets 1–5. Store deck provenance and validation reports.
