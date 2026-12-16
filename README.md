@@ -4,24 +4,35 @@
 
 [Launch Mana Archive](https://jamdanie.github.io/mana-archive/) · [Development roadmap](docs/roadmap.md) · [Security](SECURITY.md) · [Scryfall](https://scryfall.com/)
 
-An independent, noncommercial Magic: The Gathering reference and deck studio. The original visual identity uses abstract psychedelic poster geometry, typography and high-contrast color.
+Mana Archive is a free, independent Magic: The Gathering reference and deck studio. Have a favorite Angel illustration? A binder full of cards you rarely use? A deck idea and a $60 budget? This is a place to explore them together.
 
-## Current features
+## Start playing
 
-- Live Scryfall card, printing and unique-art search with authentic hosted card images, pagination and reference USD prices by finish.
-- Deck workspace with editable quantities, exact-printing ownership, budget estimates, artwork substitution, text imports/exports, local backup and opening-hand draws.
-- Five original educational casual 60-card templates, Angels, Faeries, Black Attrition, Red Burn and Green Stompy. These are not published tournament lists.
-- Budget candidate searches filtered by format, preferred color identity, role text, printing preference and price cap.
-- [Guided 60-card mono-color recipe generator](docs/deck-generator.md) with a hard known-price budget, per-card cap, owned printing allocation and a role-by-role preview.
-- Collection entries independent of the active deck, missing-card purchase list/export, owned alternate-printing swaps and mana curve.
-- Source-linked format guide and December 14, 2026 Commander bracket/Game Changer assessment.
-- Authentic featured Secret Lair printings, art-only browsing, local favorites, multiple saved decks, and exact opening-hand probability calculator.
-- Rules field guide with links to official resources.
-- Manual playtest table with London mulligans, card zones, tap/untap, turn count and life totals.
-- Curated gameplay substitutions with cost, ownership, color and basic format checks before confirmation.
-- Compare active and saved decks by gameplay identity or exact printing/finish; view known cost changes, shared copies and changed entries.
-- Collection dashboard with known reference value, unpriced copies, finish counts and shared-card shortages across user-selected physical decks.
-- Four original constructed teaching examples for Pauper, Modern, Pioneer and Legacy, checked against live card legality before application.
+[Open the archive](https://jamdanie.github.io/mana-archive/#archive) to find a card and its alternate printings. [Open the deck studio](https://jamdanie.github.io/mana-archive/#studio) to try a sample deck or build your own. [Visit the practice lab](https://jamdanie.github.io/mana-archive/#lab) to draw hands, test your mana and play through your first few turns. The [field guide](https://jamdanie.github.io/mana-archive/#field-guide) offers short decision challenges with feedback for every answer.
+
+## Read what you need
+
+| If you're wondering… | Read this |
+| --- | --- |
+| Where do I start? | [Your first night with Mana Archive](docs/start-here.md) |
+| How can I find the prettiest version of a card? | [Art, printings and the binder](docs/collecting-and-art.md) |
+| What makes a deck actually work? | [Build a deck that gets to do its thing](docs/deck-building.md) |
+| Can I build a deck without going over budget? | [Guided budget build](docs/deck-generator.md) |
+| Should I keep this hand? | [Practice night](docs/practice-night.md) |
+| What's different about Pauper, Commander and Modern? | [Choose your table](docs/format-field-guide.md) |
+| What does that word mean? | [Magic vocabulary in plain language](docs/glossary.md) |
+
+## What you can do
+
+**Discover and collect.** Search live Scryfall cards, printings and distinct illustrations with authentic hosted images, reference USD prices by finish and pagination. Explore Secret Lair printings, art-only browsing and local artwork favorites. Track your collection independently of a deck, by exact printing and finish.
+
+**Build within your budget.** Try five original casual 60-card samples (Angels, Faeries, Black Attrition, Red Burn and Green Stompy), or use the [guided budget generator](docs/deck-generator.md). Candidate searches filter by format, color, role text, preferred printing and price. The generator works from a bounded mono-color recipe, tracks owned copies, and previews the result before replacing anything. Review your shopping list, known costs, mana curve, owned alternative printings and gameplay substitutions.
+
+**Test ideas.** Draw opening hands, calculate opening-hand probabilities, and use the manual practice table for mulligans and sequencing. Explore four original constructed teaching examples (Pauper, Modern, Pioneer and Legacy), which request current card legality before loading. Practice 14 hypothetical decisions across five topics, from keeping an opening hand to sharing cards between decks. Strategy examples explain the reasoning, not a universal correct play.
+
+**Compare and organize.** Save multiple decks, compare gameplay identities or exact printing/finish, review known cost changes and conflicting allocations, and export missing-card lists. Use text imports/exports or an active-workspace and collection JSON backup.
+
+**Check the rules.** Use the source-linked format guide, December 14, 2026 Commander bracket/Game Changer assessment and [official rules sources](docs/rules-sources.md). These are research aids rather than tournament rulings.
 
 ## Run and test
 
@@ -47,7 +58,7 @@ The initial release deliberately avoids a build system and dependencies. A large
 
 ## Limitations
 
-This is a live-query website with a separate completed bulk import; the full index is not hosted as a website backend. Coverage depends on Scryfall; prices have no guaranteed freshness and missing prices remain unknown. Same-card owned-printing substitutions preserve Oracle identity, but do not certify legality. The guided generator searches a bounded curated recipe pool, not every printing or possible deck. Art preference breaks price ties. Candidate search is a heuristic filter, not combo detection or certified format legality. Commander designation, sideboards and special rules are not fully modeled. The bracket check counts listed Game Changers and permanent fast mana, not intent or all combos. Saved-deck and favorite libraries use separate browser storage and are not included in the active-workspace JSON backup. Import supports up to 500 distinct exact names and 500 cards, resolved in batches of at most 75; the plain text export does not preserve printings, while JSON backup does. Decks and saved artwork are local to one browser. Card art is referenced, not copied into Git. The manual playtest does not enforce timing, mana, combat, free multiplayer mulligans or commander-zone rules. Gameplay replacement suggestions cover curated recipe slots only. Constructed examples are main-deck teaching lists, not tournament lists; sideboards are not modeled. Allocation conflicts are calculated only across explicitly selected decks and exact printing/finish entries, not interchangeable artwork. No browser end-to-end tests are claimed until executed.
+This is a live-query website with a separate completed bulk import; the full index is not hosted as a website backend. Coverage depends on Scryfall; prices have no guaranteed freshness and missing prices remain unknown. Same-card owned-printing substitutions preserve Oracle identity, but do not certify legality. The guided generator searches a bounded curated recipe pool, not every printing or possible deck. Art preference breaks price ties. Candidate search is a heuristic filter, not combo detection or certified format legality. Commander designation, sideboards and special rules are not fully modeled. The bracket check counts listed Game Changers and permanent fast mana, not intent or all combos. Saved-deck and favorite libraries use separate browser storage and are not included in the active-workspace JSON backup. Import supports up to 500 distinct exact names and 500 cards, resolved in batches of at most 75; the plain text export does not preserve printings, while JSON backup does. Decks and saved artwork are local to one browser. Card art is referenced, not copied into Git. The manual playtest does not enforce timing, mana, combat, free multiplayer mulligans or commander-zone rules. Gameplay replacement suggestions cover curated recipe slots only. Constructed examples are main-deck teaching lists, not tournament lists; sideboards are not modeled. Allocation conflicts are calculated only across explicitly selected decks and exact printing/finish entries, not interchangeable artwork. The decision challenges record first attempts in the page session only and do not simulate an opponent. No browser end-to-end tests are claimed until executed.
 
 ## Attribution
 
