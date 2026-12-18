@@ -109,3 +109,6 @@ refreshLibrary=mountLibraryAnalysis({getRows:()=>rows,getDecks:()=>savedDecks,ge
 
 import {mountChallenges} from './field-challenges-ui.mjs';
 mountChallenges($('field-challenges'));
+
+import {mountManaPlanner} from './mana-planner-ui.mjs';
+mountManaPlanner($('mana-planner'));

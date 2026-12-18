@@ -36,3 +36,15 @@
 .challenge-feedback[data-outcome="correct"]{border-color:var(--acid);color:var(--paper)}
 .challenge-feedback[data-outcome="review"]{border-color:var(--pink);color:var(--paper)}
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}.guide-link,.challenge-choices button{transition:none}}
+
+/* Mana planner keeps source counts and the cost visually separate. */
+.mana-planner{margin-top:1.5rem}
+.mana-planner fieldset{margin:1rem 0;padding:1rem;border:1px solid var(--line);min-width:0;border-radius:7px}
+.mana-planner legend{padding:0 .45rem;color:var(--paper);font-weight:650}
+.mana-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr));gap:.75rem}
+.mana-results{display:grid;gap:.9rem;margin:1.2rem 0}
+.mana-results .mana-outcome{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.3rem .75rem;align-items:center;font-weight:650}
+.mana-results output{font-variant-numeric:tabular-nums}
+.mana-results meter{width:100%;grid-column:1/-1;height:1rem;accent-color:var(--acid)}
+.mana-results [data-outcome="shortTotal"] meter{accent-color:var(--pink)}
+.mana-results [data-outcome="shortColors"] meter{accent-color:var(--violet)}
