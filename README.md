@@ -30,13 +30,20 @@ Mana Archive is a free, independent Magic: The Gathering reference and deck stud
 - [Deck upgrade journal](docs/deck-upgrade-journal.md): make a change, compare versions and record what worked.
 - [Angels](docs/playstyles/white-angels.md), [Faeries](docs/playstyles/blue-faeries.md), [Black Attrition](docs/playstyles/black-attrition.md), [Red Burn](docs/playstyles/red-burn.md), and [Green Stompy](docs/playstyles/green-stompy.md): five short workshops built around the existing recipes.
 
+### Before and after a game
+
+- [First game with another person](docs/first-table.md): turn structure, communication and table setup.
+- [Limited night](docs/limited-night.md) and [sideboarding](docs/sideboard-workshop.md): understand your pool and use information from a match.
+- [Find a card without its name](docs/search-workshop.md), [back up your collection](docs/collection-backup.md), and [audit your budget](docs/budget-audit.md).
+- [Match notes](docs/match-notes.md): record a decision and use what you learned to plan a small change.
+
 ## What you can do
 
 **Discover and collect.** Search live Scryfall cards, printings and distinct illustrations with authentic hosted images, reference USD prices by finish and pagination. Explore Secret Lair printings, art-only browsing and local artwork favorites. Track your collection independently of a deck, by exact printing and finish.
 
 **Build within your budget.** Try five original casual 60-card samples (Angels, Faeries, Black Attrition, Red Burn and Green Stompy), or use the [guided budget generator](docs/deck-generator.md). Candidate searches filter by format, color, role text, preferred printing and price. The generator works from a bounded mono-color recipe, tracks owned copies, and previews the result before replacing anything. Review your shopping list, known costs, mana curve, owned alternative printings and gameplay substitutions.
 
-**Test ideas.** Draw opening hands, calculate opening-hand and two-color mana-source probabilities, and use the manual practice table for mulligans and sequencing. Explore four original constructed teaching examples (Pauper, Modern, Pioneer and Legacy), which request current card legality before loading. Practice 22 hypothetical decisions across five topics, from keeping an opening hand to sharing cards between decks. Strategy examples explain the reasoning, not a universal correct play.
+**Test ideas.** Draw opening hands, calculate opening-hand and two-color mana-source probabilities, and use the manual practice table for mulligans and sequencing. Explore four original constructed teaching examples (Pauper, Modern, Pioneer and Legacy), which request current card legality before loading. Review missed first attempts without changing your original score. Practice 22 hypothetical decisions across five topics, from keeping an opening hand to sharing cards between decks. Strategy examples explain the reasoning, not a universal correct play.
 
 **Compare and organize.** Save multiple decks, compare gameplay identities or exact printing/finish, review known cost changes and conflicting allocations, and export missing-card lists. Use text imports/exports or an active-workspace and collection JSON backup.
 

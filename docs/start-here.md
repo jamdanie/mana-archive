@@ -33,3 +33,7 @@ A first hand with two Plains and five expensive Angels looks amazing, but what c
 Try a workshop for your favorite color: [Angels](playstyles/white-angels.md), [Faeries](playstyles/blue-faeries.md), [Black Attrition](playstyles/black-attrition.md), [Red Burn](playstyles/red-burn.md) or [Green Stompy](playstyles/green-stompy.md).
 
 If you're stuck on mana or timing, visit the [mana base workshop](mana-base.md), [combat workshop](combat-workshop.md) and [stack workshop](stack-workshop.md). For multiplayer, read [Commander night](commander-night.md); when testing new cards, use the [upgrade journal](deck-upgrade-journal.md).
+
+## Going to game night?
+
+Read [your first game with another person](first-table.md) and [Limited night](limited-night.md) for event-style play. Use [match notes](match-notes.md) afterwards and try the [sideboard workshop](sideboard-workshop.md) if your format permits between-game changes. Before switching browsers, check the [backup guide](collection-backup.md).
