@@ -13,6 +13,8 @@ export function mountChallenges(root) {
   const list = root.querySelector('#challenge-list');
   const status = root.querySelector('#challenge-progress');
   const reset = root.querySelector('#challenge-reset');
+  const review = root.querySelector('#challenge-review');
+  let missedOnly = false;
   // Keep first attempts separately from repeat attempts: review is allowed, but
   // changing an answer does not rewrite the progress score.
   const firstAttempts = new Map();
@@ -24,11 +26,16 @@ export function mountChallenges(root) {
       ? results.filter(Boolean).length + ' of ' + results.length + ' first attempts matched the suggested answer. You can try any question again.'
       : 'Pick a situation and make your call. No score yet.';
     reset.disabled = results.length === 0;
+    const misses = results.filter(value => !value).length;
+    review.textContent = missedOnly ? 'Show all situations' : 'Review missed (' + misses + ')';
+    review.setAttribute('aria-pressed', String(missedOnly));
   }
 
   function render() {
     list.replaceChildren();
-    for (const challenge of challengesFor(filter.value)) {
+    const selected = challengesFor(filter.value).filter(c => !missedOnly || firstAttempts.get(c.id) === false);
+    if (!selected.length) list.append(element('p', 'No missed first attempts in this topic. Change topics or show all situations.', 'muted'));
+    for (const challenge of selected) {
       const card = element('article', null, 'challenge-card');
       const header = element('div', challenge.mode, 'challenge-kind');
       const title = element('h4', challenge.title);
@@ -73,7 +80,13 @@ export function mountChallenges(root) {
     filter.append(option);
   }
   filter.addEventListener('change', render);
+  review.addEventListener('click', () => {
+    missedOnly = !missedOnly;
+    render();
+    updateProgress();
+  });
   reset.addEventListener('click', () => {
+    missedOnly = false;
     firstAttempts.clear();
     latestAttempts.clear();
     render();

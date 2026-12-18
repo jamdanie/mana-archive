@@ -20,8 +20,8 @@ test('challenge session filters, remembers first attempts, permits retries and r
   try {
     const filter=new Node('select');
     filter.value='all';
-    const list=new Node('div'), status=new Node('p'), reset=new Node('button');
-    const nodes={'#challenge-topic':filter,'#challenge-list':list,'#challenge-progress':status,'#challenge-reset':reset};
+    const list=new Node('div'), status=new Node('p'), reset=new Node('button'), review=new Node('button');
+    const nodes={'#challenge-topic':filter,'#challenge-list':list,'#challenge-progress':status,'#challenge-reset':reset,'#challenge-review':review};
     mountChallenges({querySelector:selector=>nodes[selector]});
     assert.equal(list.children.length,22);
     assert.equal(filter.children.length,5);
@@ -37,6 +37,15 @@ test('challenge session filters, remembers first attempts, permits retries and r
     assert.match(feedback().textContent,/Good call/);
     assert.equal(choices()[1].attributes['aria-pressed'],'true');
     assert.match(status.textContent,/0 of 1/);
+    assert.equal(review.textContent,'Review missed (1)');
+    review.click();
+    assert.equal(review.attributes['aria-pressed'],'true');
+    assert.equal(list.children.length,1);
+    assert.match(feedback().textContent,/Good call/);
+    filter.value='collecting'; filter.events.change();
+    assert.match(list.children[0].textContent,/No missed/);
+    review.click();
+    assert.equal(review.attributes['aria-pressed'],'false');
     filter.value='collecting'; filter.events.change();
     choices()[2].click();
     assert.match(status.textContent,/1 of 2/);
@@ -45,6 +54,7 @@ test('challenge session filters, remembers first attempts, permits retries and r
     reset.click();
     assert.match(status.textContent,/No score yet/);
     assert.equal(reset.disabled,true);
+    assert.equal(review.textContent,'Review missed (0)');
     assert.equal(choices()[1].attributes['aria-pressed'],'false');
     assert.equal(filter.focused,true);
   } finally {

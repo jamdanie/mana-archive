@@ -9,7 +9,8 @@ GUIDES = ('start-here', 'collecting-and-art', 'deck-building',
           'practice-night', 'format-field-guide', 'glossary',
           'mana-base', 'combat-workshop', 'stack-workshop', 'commander-night',
           'deck-upgrade-journal', 'playstyles/white-angels', 'playstyles/blue-faeries',
-          'playstyles/black-attrition', 'playstyles/red-burn', 'playstyles/green-stompy')
+          'playstyles/black-attrition', 'playstyles/red-burn', 'playstyles/green-stompy', 'first-table', 'limited-night', 'sideboard-workshop',
+          'search-workshop', 'collection-backup', 'budget-audit', 'match-notes')
 
 
 class Page(HTMLParser):
@@ -32,7 +33,7 @@ class GuideLinks(unittest.TestCase):
         page.feed((ROOT / 'index.html').read_text(encoding='utf-8'))
         self.assertEqual(len(page.ids), len(set(page.ids)))
         for element in ('field-guide', 'field-challenges', 'challenge-topic',
-                        'challenge-progress', 'challenge-reset', 'challenge-list',
+                        'challenge-progress', 'challenge-reset', 'challenge-review', 'challenge-list',
                         'mana-planner', 'mana-planner-status', 'mana-planner-results'):
             self.assertIn(element, page.ids)
         for guide in GUIDES:
