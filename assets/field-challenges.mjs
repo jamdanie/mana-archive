@@ -133,6 +133,78 @@ export const CHALLENGES = [
       ['Saving each deck creates a second owned card.', 'A saved deck is a list, not a physical copy. Ownership stays in the collection.'],
       ['Always buy a second copy even if you only play one deck at a time.', 'If you do not need both decks assembled simultaneously, moving a card between decks may be enough.']
     ], correct: 0, mode: 'Decision'
+  },
+  {
+    id: 'draw-position', topic: 'hands', title: 'One fewer chance',
+    situation: 'You are about to play first in an ordinary two-player game. You have one land and no other usable mana sources in your opening hand.',
+    choices: [
+      ['Consider the risk of missing another land before you can develop.', 'The starting player skips the first draw step in this situation. A one-land hand may be harder to keep than it looks.'],
+      ['Assume you draw two cards on turn one.', 'You do not get an extra draw to repair a weak hand under the normal rules.'],
+      ['Treat an uncastable spell as a second land.', 'A card cannot serve as a land just because you need one, unless its specific rules allow it.']
+    ], correct: 0, mode: 'Decision'
+  },
+  {
+    id: 'dual-is-one', topic: 'mana', title: 'Two colors, one land',
+    situation: 'You control an untapped land that produces either white or blue when tapped, plus an untapped Mountain. Your spell requires one white and one blue mana. No other effects apply.',
+    choices: [
+      ['Tap the flexible land twice: once for each color.', 'A single activation produces one mana in this example. The source stays tapped.'],
+      ['Wait for a second suitable source.', 'The Mountain cannot pay either colored symbol. One flexible source cannot cover both requirements at the same time.'],
+      ['Pay the blue symbol from the Mountain.', 'A red mana source does not normally satisfy a blue mana cost.']
+    ], correct: 1, mode: 'Rules'
+  },
+  {
+    id: 'tapped-source', topic: 'mana', title: 'The land is here, but the mana is not',
+    situation: 'You have just played a land that enters tapped, and you need that land to help pay for a spell this turn. No untap effect is available.',
+    choices: [
+      ['Use the land normally because it is on the battlefield.', 'A tapped land cannot normally be tapped again to pay the cost of its mana ability.'],
+      ['Move it to the graveyard for mana.', 'A land does not normally make mana by being put in the graveyard.'],
+      ['Plan for a later turn or another usable source.', 'A card counted as a mana source in a probability model may not be immediately usable in a game.']
+    ], correct: 2, mode: 'Rules'
+  },
+  {
+    id: 'stack-target', topic: 'combat', title: 'The pump spell never lands',
+    situation: 'You cast an instant targeting your creature to make it bigger. Your opponent responds with an instant that destroys that creature. Assume no further responses, no other targets and no relevant special abilities.',
+    choices: [
+      ['The removal resolves first; the pump spell has no legal target.', 'The later spell is on top of the stack. After it destroys the creature, the original spell cannot resolve because its only target is illegal.'],
+      ['The pump spell resolves first because you announced it first.', 'When players pass priority, the top object resolves before the one below it.'],
+      ['Both spells resolve at the exact same time.', 'The stack resolves objects one at a time, with another opportunity for priority between them.']
+    ], correct: 0, mode: 'Rules'
+  },
+  {
+    id: 'combat-patience', topic: 'combat', title: 'The trick can wait',
+    situation: 'Your creature attacks. You have a combat trick in hand, but no blockers have been declared and the creature might get through without help.',
+    choices: [
+      ['Always cast the trick before the opponent can block.', 'You might reveal information or spend a card before you know whether the trick is needed.'],
+      ['Wait to see the blocking decision when timing permits.', 'If the trick is castable after blockers, you can use the new information. Be mindful of the opponent having a chance to respond.'],
+      ['No instants can be cast during combat.', 'Instants can normally be used when you have priority during combat.']
+    ], correct: 1, mode: 'Decision'
+  },
+  {
+    id: 'single-change', topic: 'decks', title: 'Eight upgrades, one mystery',
+    situation: 'Your deck repeatedly lacks early plays. You have eight possible changes and limited time to test the deck before the next game night.',
+    choices: [
+      ['Change everything at once and claim the new deck is better.', 'That makes it difficult to identify which change addressed the problem or whether it created another one.'],
+      ['Buy a different artwork for every expensive spell.', 'A different printing of the same gameplay card does not fix the curve.'],
+      ['Save the baseline; test a small change addressing the early-game problem.', 'A controlled comparison gives you a better chance of understanding what helped. Test with actual hands and games.']
+    ], correct: 2, mode: 'Decision'
+  },
+  {
+    id: 'commander-expectations', topic: 'decks', title: 'The pregame minute',
+    situation: 'Your Commander group wants a slower game. Your deck can threaten a fast combo, but the card-based bracket report alone does not describe that plan.',
+    choices: [
+      ['Explain the strategy before starting and agree on expectations.', 'The bracket report cannot model every combo or how you plan to play it. A conversation helps everyone choose a suitable deck.'],
+      ['Assume the printed price of your commander determines the bracket.', 'Price does not describe the deck strategy or the intended pace.'],
+      ['Ignore the group because the card count looks acceptable.', 'A count is a useful reference, not a complete matchmaking assessment.']
+    ], correct: 0, mode: 'Decision'
+  },
+  {
+    id: 'art-upgrade', topic: 'collecting', title: 'One gorgeous card or a working deck?',
+    situation: 'Your budget can cover either a premium illustration of a creature you already own or several missing cards needed to complete the deck. You want to play it this weekend.',
+    choices: [
+      ['Buy the premium printing because it improves the creature mechanically.', 'The illustration alone does not change the creature gameplay.'],
+      ['Finish the playing list first, then consider an optional art upgrade.', 'You can play with your owned printing and keep the premium version on a wish list until you have room in the budget.'],
+      ['Ignore all remaining deck costs since the premium card is already priced.', 'Completing a deck requires reviewing missing cards, not just a single purchase.']
+    ], correct: 1, mode: 'Decision'
   }
 ];
 

@@ -23,11 +23,11 @@ test('challenge session filters, remembers first attempts, permits retries and r
     const list=new Node('div'), status=new Node('p'), reset=new Node('button');
     const nodes={'#challenge-topic':filter,'#challenge-list':list,'#challenge-progress':status,'#challenge-reset':reset};
     mountChallenges({querySelector:selector=>nodes[selector]});
-    assert.equal(list.children.length,14);
+    assert.equal(list.children.length,22);
     assert.equal(filter.children.length,5);
     assert.equal(reset.disabled,true);
     filter.value='hands'; filter.events.change();
-    assert.equal(list.children.length,3);
+    assert.equal(list.children.length,4);
     const choices=()=>list.children[0].children[3].children;
     const feedback=()=>list.children[0].children[4];
     choices()[0].click();
