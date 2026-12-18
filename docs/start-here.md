@@ -27,3 +27,9 @@ A first hand with two Plains and five expensive Angels looks amazing, but what c
 - [Practice opening hands and decisions](practice-night.md)
 - [Pick a format and a game plan](format-field-guide.md)
 - [Magic vocabulary without the jargon](glossary.md)
+
+## Ready for a deeper dive?
+
+Try a workshop for your favorite color: [Angels](playstyles/white-angels.md), [Faeries](playstyles/blue-faeries.md), [Black Attrition](playstyles/black-attrition.md), [Red Burn](playstyles/red-burn.md) or [Green Stompy](playstyles/green-stompy.md).
+
+If you're stuck on mana or timing, visit the [mana base workshop](mana-base.md), [combat workshop](combat-workshop.md) and [stack workshop](stack-workshop.md). For multiplayer, read [Commander night](commander-night.md); when testing new cards, use the [upgrade journal](deck-upgrade-journal.md).

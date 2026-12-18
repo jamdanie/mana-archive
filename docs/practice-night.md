@@ -46,3 +46,5 @@ Try another five with your revised list. Do not treat ten hands as a win-rate es
 The sandbox has no opponent or automatic rules enforcement. It cannot tell you whether your combat trick beats an opposing response. Play a few actual games, record which cards stayed stranded in your hand, and test one change at a time.
 
 [Official how to play](https://magic.wizards.com/en/how-to-play) · [Keyword glossary](https://magic.wizards.com/en/keyword-glossary) · [Comprehensive rules](https://magic.wizards.com/en/rules)
+
+For color-specific source questions, try the [mana planner and workshop](mana-base.md). Once you've checked your opening sequence, try a [combat decision](combat-workshop.md) or [stack interaction](stack-workshop.md) with a friend.

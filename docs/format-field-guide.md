@@ -40,3 +40,5 @@ Plan damage across multiple turns, taking into account how much you can afford t
 Try asking: How quickly does your deck tend to threaten a win? Does it depend on a combo? Are there cards or strategies the group wants to avoid? The bracket card counts can help open the conversation, but they can't tell you how a particular match will feel.
 
 Printing prices do not measure deck power or predict whether a group will enjoy the game. Check the current [rules](rules-sources.md) and agree on expectations together.
+
+For your next multiplayer game, read [Commander night](commander-night.md) and agree on how the group wants to play before choosing a deck.

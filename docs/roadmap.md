@@ -4,7 +4,7 @@ The project is a phased implementation, not a claim of completed features.
 
 ## What is ready to explore?
 
-The live archive, collection-aware recipes, printing comparisons, four constructed examples and manual playtest table are available. The [player guide](start-here.md) explains those features with small projects; the site also includes 14 decision challenges with topic filters and answer feedback. See the [README](../README.md) for implementation limits.
+The live archive, collection-aware recipes, printing comparisons, four constructed examples and manual playtest table are available. The [player guide](start-here.md) explains those features with small projects; the site also includes 22 decision challenges with topic filters and answer feedback. The mana planner now estimates source availability for a two-color cost without assuming dual sources can produce two mana. It is separate from the workspace and does not model actual turn sequencing. See the [README](../README.md) for implementation limits.
 
 ## Remaining work and direction
 

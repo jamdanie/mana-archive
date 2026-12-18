@@ -45,3 +45,5 @@ Change one variable, record it, and test again. The deck comparison view lets yo
 ## A note on format legality
 
 A casual list can be fun without being legal for a sanctioned event. Change the format setting, review warnings and confirm the current official [format rules](https://magic.wizards.com/en/formats) before taking it to an event. The deck studio does not model every special construction rule or sideboard requirement.
+
+Take your favorite sample one step further: [White Angels](playstyles/white-angels.md), [Blue Faeries](playstyles/blue-faeries.md), [Black Attrition](playstyles/black-attrition.md), [Red Burn](playstyles/red-burn.md) and [Green Stompy](playstyles/green-stompy.md). Then use the [upgrade journal](deck-upgrade-journal.md) to test one change.

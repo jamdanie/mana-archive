@@ -16,3 +16,5 @@ The format cards and learning guide are concise original summaries, not copies o
 - [Rules hub](https://magic.wizards.com/en/rules): the comprehensive rules for questions that depend on exact timing or exceptions.
 
 The field challenges describe original hypothetical situations, not quoted rules text or official judge questions. For strategy prompts, the suggested choices depend on the assumptions in the question. The guides do not update the site's format or bracket data; check the relevant official rules independently.
+
+The [stack workshop](stack-workshop.md) also links to [Wizards' introduction to the stack](https://magic.wizards.com/en/news/feature/stack-and-its-tricks-2017-11-30). Use the current comprehensive rules for any exceptions.
